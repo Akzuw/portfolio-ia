@@ -1,0 +1,8 @@
+node_modules/
+.env
+salida/
+registros/*.csv
+*.ttf
+# Marcas reales: solo se publica la ficticia
+carteles-ia/marcas/*
+!carteles-ia/marcas/demo.json

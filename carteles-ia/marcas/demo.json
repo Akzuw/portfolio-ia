@@ -1,0 +1,12 @@
+{
+  "id": "demo",
+  "nombre": "PISTA 9",
+  "rubro": "un bar de simuladores de carreras (marca ficticia para demostración)",
+  "colores": { "principal": "#1F6BFF", "oscuro": "#0B0F1E", "claro": "#FFFFFF" },
+  "logo": "",
+  "direccion": "Marca ficticia · Pieza de muestra",
+  "direccion2": "Generado con Carteles IA",
+  "cta_por_defecto": "Reservá tu turno",
+  "hashtags": ["#Pista9", "#SimRacing"],
+  "voz": "Español rioplatense con voseo (reservá, vení, corré). Tono de carrera: energético, directo, frases cortas y con ritmo. Nada de exageraciones ni promesas que no estén en la ficha."
+}

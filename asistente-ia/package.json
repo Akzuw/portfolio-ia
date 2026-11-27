@@ -1,0 +1,12 @@
+{
+  "name": "asistente-ia",
+  "version": "1.0.0",
+  "description": "Asistente de consultas por chat con IA para un negocio ficticio (Pista 9): responde con datos reales del negocio, deriva a una persona y se evalúa con un set de pruebas.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "iniciar": "node --env-file-if-exists=.env servidor.mjs",
+    "evaluar": "node --env-file-if-exists=.env evaluar.mjs"
+  },
+  "license": "MIT"
+}

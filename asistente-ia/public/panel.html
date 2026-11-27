@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pista 9 · Bandeja del equipo (demo)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f4f6fa;color:#1b1f2a}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0 0 4px;font-size:22px}.sub{color:#5b6478;margin:0 0 16px}
+.resumen{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.resumen div{background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.resumen b{display:block;font-size:22px;color:#1F6BFF}
+.tabla{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #eceff4;vertical-align:top}
+th{background:#0B0F1E;color:#fff;font-weight:600;position:sticky;top:0}
+tr.derivado td{background:#FFF8E1}
+.chip{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;background:#E3ECFF;color:#1F4FBF}
+.control{color:#B00020;font-weight:600}
+.vacio{padding:30px;text-align:center;color:#7a8396}
+</style>
+</head>
+<body><main>
+<h1>Bandeja del equipo · Pista 9 (demo)</h1>
+<p class="sub">Consultas que atendió el asistente. En amarillo, las que pasaron a una persona. Se actualiza sola.</p>
+<div class="resumen" id="resumen"></div>
+<div class="tabla"><table>
+<thead><tr><th>Hora</th><th>Cliente escribió</th><th>Asistente respondió</th><th>Intención</th><th>Derivada</th><th>Para el equipo</th><th>Reserva</th><th>Seg.</th></tr></thead>
+<tbody id="filas"><tr><td colspan="8" class="vacio">Todavía no hay consultas. Escribí en el chat.</td></tr></tbody>
+</table></div>
+</main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+async function cargar() {
+  const lista = await (await fetch("/api/consultas")).json();
+  if (!lista.length) return;
+  const derivadas = lista.filter((c) => c.derivado === "sí").length;
+  const prom = lista.reduce((n, c) => n + Number(c.segundos), 0) / lista.length;
+  document.getElementById("resumen").innerHTML =
+    `<div><b>${lista.length}</b>mensajes atendidos</div><div><b>${lista.length - derivadas}</b>resueltos por el asistente</div>` +
+    `<div><b>${derivadas}</b>pasados al equipo</div><div><b>${prom.toFixed(1)} s</b>tiempo medio de respuesta</div>`;
+  document.getElementById("filas").innerHTML = lista.map((c) => {
+    const r = c.datos_reserva || {};
+    const reserva = [r.nombre, r.dia, r.horario, r.personas && r.personas + " pers."].filter(Boolean).join(" · ");
+    return `<tr class="${c.derivado === "sí" ? "derivado" : ""}">
+      <td>${esc(new Date(c.fecha).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }))}<br><small>${esc(c.conversacion)}</small></td>
+      <td>${esc(c.mensaje_cliente)}</td><td>${esc(c.respuesta)}</td>
+      <td><span class="chip">${esc(c.intencion)}</span>${c.producto_id ? "<br><small>" + esc(c.producto_id) + "</small>" : ""}</td>
+      <td>${c.derivado === "sí" ? "Sí<br><small>" + esc(c.motivo) + "</small>" : "No"}${c.control ? `<br><span class="control">Control: ${esc(c.control)}</span>` : ""}</td>
+      <td>${esc(c.resumen_para_equipo)}</td><td>${esc(reserva)}</td><td>${esc(c.segundos)}</td></tr>`;
+  }).join("");
+}
+cargar(); setInterval(cargar, 4000);
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+id,nombre,precio,precio_anterior,unidad,detalle,incluye,vigencia,etiqueta
+sim-15,Simulador 15 minutos,8000,,por persona,Corré en simuladores con volante direct drive,Volante direct drive|Asientos de competición|Asistencia del staff,,
+sim-30,Simulador 30 minutos,14000,16000,por persona,Media hora de carrera en simuladores profesionales,Clasificación y carrera|Ranking semanal|Volante direct drive,Válida de lunes a jueves,PROMO
+cumple,Cumpleaños en la pista,95000,,hasta 8 personas,Festejá tu cumple con un torneo entre amigos,2 horas de simuladores|Torneo con podio|Medallas para el ganador,,NUEVO
+gift,Gift card,20000,,,Regalá una experiencia de carrera,Válida por 60 días|Para cualquier simulador,,REGALO
+watch,Watch Party GP,19500,,por persona,Mirás la carrera en pantalla gigante y corrés ese mismo día,4 hs de simuladores libres|Pizza o panchos + 2 bebidas|Participás de sorteos,Domingo · desde las 13 hs,CUPOS LIMITADOS

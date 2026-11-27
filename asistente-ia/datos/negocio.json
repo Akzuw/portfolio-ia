@@ -1,0 +1,18 @@
+{
+  "nombre": "Pista 9",
+  "rubro": "un bar de simuladores de carreras (negocio ficticio, creado para esta demo)",
+  "direccion": "Av. Ejemplo 1234, CABA (dirección ficticia)",
+  "como_llegar": "A dos cuadras de la estación Ejemplo de la línea B (ficticia).",
+  "horarios": {
+    "lunes a jueves": "de 14 a 22 hs",
+    "viernes y sábados": "de 12 a 24 hs",
+    "domingos y feriados": "de 12 a 20 hs"
+  },
+  "simuladores": "6 simuladores con volante direct drive y asientos de competición",
+  "reservas": "Se puede venir sin reserva si hay lugar, pero se recomienda reservar. Las reservas las confirma una persona del equipo por este mismo chat.",
+  "cancelaciones": "Se puede cancelar o cambiar el horario sin cargo hasta 24 hs antes.",
+  "edad_minima": "Desde los 8 años. Menores de 14, acompañados por un adulto.",
+  "medios_de_pago": "Efectivo, débito, crédito y transferencia. El pago se hace en el local.",
+  "grupos": "Para grupos de más de 8 personas o eventos privados, la propuesta la arma el equipo.",
+  "contacto_humano": "Una persona del equipo responde este chat de lunes a sábado de 12 a 20 hs."
+}
